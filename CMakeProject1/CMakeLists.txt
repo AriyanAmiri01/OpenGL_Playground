@@ -8,7 +8,7 @@ if(POLICY CMP0141)
 endif()
 
 # Define our project
-project(AnatomicalMannequin LANGUAGES CXX)
+project(OpenGl_Playground LANGUAGES C CXX)
 
 # SFML configuration
 set(SFML_BUILD_GRAPHICS OFF CACHE BOOL "" FORCE)
@@ -28,6 +28,25 @@ FetchContent_Declare(
 )
 
 FetchContent_MakeAvailable(SFML)
+
+# Download and configure GLAD
+FetchContent_Declare(
+    glad
+    GIT_REPOSITORY https://github.com/Dav1dde/glad.git
+    GIT_TAG v2.0.6
+    GIT_SHALLOW TRUE
+)
+
+FetchContent_MakeAvailable(glad)
+
+# Load GLAD's CMake integration
+add_subdirectory("${glad_SOURCE_DIR}/cmake" glad_cmake)
+
+# Generate an OpenGL 4.1 Core loader
+glad_add_library(glad_gl_core_41
+    REPRODUCIBLE
+    API gl:core=4.1
+)
 
 # Application
 add_subdirectory(CMakeProject1)

@@ -7,9 +7,10 @@ add_executable(GrEngine
 # Require C++20
 target_compile_features(GrEngine PRIVATE cxx_std_20)
 
-# Link SFML
+# Link dependencies
 target_link_libraries(GrEngine
     PRIVATE
         SFML::Window
         SFML::System
+        glad_gl_core_41
 )
