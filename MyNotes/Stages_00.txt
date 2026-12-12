@@ -1,0 +1,22 @@
+Stages_00
+
+
+@brief:
+The idea is to develop an interactive 3D anatomical mannequin focused on exercise visualization. The application will display a human anatomical model composed of bones and muscle structures and allow the user to inspect it using an orbit camera.
+
+@description:
+The mannequin will use a hierarchical skeleton and joint system so that different body parts can be articulated. On top of this, I plan to implement a keyframe animation system to reproduce exercises such as a biceps curl or squat. The final application should allow the user to select between multiple exercises, play their animations, and highlight the main muscles involved in each exercise.
+
+@stages
+	0 - [X]: Basic CMake project creation
+	1 - [ ]: SFML 3 window and application loop
+	2 - [ ]: OpenGL 4.1 basic rendering pipeline, shaders, and first 3D object
+	3 - [ ]: Reusable Mesh, Transform, and Shader architecture with multiple test objects
+	4 - [ ]: Perspective/orbit camera and interactive user controls
+	5 - [ ]: 3D model importing and first anatomical assets
+	6 - [ ]: Hierarchical skeleton and joint transformation system
+	7 - [ ]: Lighting, materials, and bone/muscle rendering
+	8 - [ ]: Keyframe animation system and first exercise
+	9 - [ ]: Multiple exercises and active-muscle highlighting
+	10 - [ ]:. Complete interactive anatomical mannequin simulator and final improvements
+

@@ -1,12 +1,15 @@
-﻿# CMakeList.txt : CMake project for CMakeProject1, include source and define
-# project specific logic here.
-#
+﻿# Define the application executable
+add_executable(GrEngine
+    "CMakeProject1.cpp"
+    "CMakeProject1.h"
+)
 
-# Add source to this project's executable.
-add_executable (CMakeProject1 "CMakeProject1.cpp" "CMakeProject1.h")
+# Require C++20
+target_compile_features(GrEngine PRIVATE cxx_std_20)
 
-if (CMAKE_VERSION VERSION_GREATER 3.12)
-  set_property(TARGET CMakeProject1 PROPERTY CXX_STANDARD 20)
-endif()
-
-# TODO: Add tests and install targets if needed.
+# Link SFML
+target_link_libraries(GrEngine
+    PRIVATE
+        SFML::Window
+        SFML::System
+)
