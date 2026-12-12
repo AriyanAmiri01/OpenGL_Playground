@@ -1,0 +1,5 @@
+Stage_02: OpenGL 4.1 basic rendering pipeline, shaders, and first 3D object
+
+
+Objectives:
+	- [X]: Resizable window.

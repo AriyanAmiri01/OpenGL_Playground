@@ -20,10 +20,11 @@ int main()
     );
 
     // Load OpenGL functions
-    if (!gladLoadGL(reinterpret_cast<GLADloadfunc>(sf::Context::getFunction)))
-    {
-        return -1;
-    }
+    if (!gladLoadGL(reinterpret_cast<GLADloadfunc>(sf::Context::getFunction))){return -1;}
+
+    // Set initial OpenGL viewport
+    glViewport(0, 0, 800, 600);
+
 
     // Main application loop
     while (window.isOpen())
@@ -34,6 +35,14 @@ int main()
             {
                 window.close();
             }
+
+            const auto* resized = event->getIf<sf::Event::Resized>();
+            if (resized)
+            {
+                glViewport(0, 0, static_cast<GLsizei>(resized->size.x), static_cast<GLsizei>(resized->size.y));
+            }
+
+
         }
 
         // Clear the screen
