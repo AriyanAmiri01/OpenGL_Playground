@@ -8,7 +8,7 @@ if(POLICY CMP0141)
 endif()
 
 # Define our project
-project(OpenGl_Playground LANGUAGES C CXX)
+project(GrEngine LANGUAGES C CXX)
 
 # SFML configuration
 set(SFML_BUILD_GRAPHICS OFF CACHE BOOL "" FORCE)

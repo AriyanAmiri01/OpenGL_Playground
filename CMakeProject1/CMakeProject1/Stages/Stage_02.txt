@@ -3,3 +3,35 @@ Stage_02: OpenGL 4.1 basic rendering pipeline, shaders, and first 3D object
 
 Objectives:
 	- [X]: Resizable window.
+	- [X]: CMake Configuration 
+		- [X]: (To copy raw glsl shaders to the output directory)
+		- [X]: Add project directory as a another inlcude directory for my own source codes 
+	- [X]: Vertex buffer
+		- [X]: Add temporary structure an object for vertices
+		- [X]: Set vertex buffer
+		- [X]: Bind vertex buffer to the pipeline
+		- [X]: Link its content to it
+	- [X]: Exception handling
+		- [X]: Abstract Exception class
+		- [X]: FreeException: for my generic exceptions
+		- [X]: Required Macros for throwing exceptions easier
+	- [X]: Basic engine loop Run @desctipotion: LogicUpdate(EventHandling) => Render => Display => logic update
+	- [X]: Improve naming conventions
+		- [X]: Rename application entry point and configure appropriate CMake
+		- [X]: Rename the nested and global CMake application
+	- [X]: Shader management:
+		- [X]: Define function for open glsl shader
+		- [X]: Define function for compile glsl shader
+		- [X]: Define function for manage the compiled glsl shader
+	- [X]: Graphic engine initialization and binding
+		- [X]: SFML window initialization
+		- [X]: Viewport initialization
+		- [X]: VAO initialization and binding
+		- [X]: VBA initialization and binding
+	- [X]: Free up resources after use
+	- [X]: Shader definition
+		- [X]: Define Vertex shader
+		- [X]: Define Pixel shader
+	- [X]: Code clean up
+		- [X]: Separate codes into multiple sub folders
+		- [X]: Reconfigure the CMakeLists
