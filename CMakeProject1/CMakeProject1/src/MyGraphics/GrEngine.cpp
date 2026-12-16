@@ -123,29 +123,24 @@ grEngine::grEngine() {
     // Initial viewport
     glViewport(0, 0, 800, 600);
 
-    // Create VBO
-    glGenBuffers(1, &VBO);
-    glBindBuffer(GL_ARRAY_BUFFER, VBO);
 
-    glBufferData(
-        GL_ARRAY_BUFFER,
-        sizeof(vertices),
-        vertices.data(),
-        GL_STATIC_DRAW
-    );
+    MeshData squareData;
 
-    // Create VAO
-    glGenVertexArrays(1, &VAO);
-    glBindVertexArray(VAO);
-    glVertexAttribPointer(
-        0,
-        3,
-        GL_FLOAT,
-        GL_FALSE,
-        3 * sizeof(float),
-        nullptr
-    );
-    glEnableVertexAttribArray(0);
+    squareData.vertices =
+    {
+        {{-0.5f, -0.5f, 0.0f}},
+        {{ 0.5f, -0.5f, 0.0f}},
+        {{ 0.5f,  0.5f, 0.0f}},
+        {{-0.5f,  0.5f, 0.0f}}
+    };
+
+    squareData.indices =
+    {
+        0, 1, 2,
+        2, 3, 0
+    };
+
+    square = std::make_unique<Mesh>(squareData);
 
     // Create shader program
     shaderProgram = createShaderProgram(
@@ -164,8 +159,6 @@ grEngine::~grEngine()
     windowManager.GetWindow().setActive(true);
 
     glDeleteProgram(shaderProgram);
-    glDeleteBuffers(1, &VBO);
-    glDeleteVertexArrays(1, &VAO);
 }
 
 void grEngine::Run()
@@ -211,7 +204,8 @@ void grEngine::Render()
     glClear(GL_COLOR_BUFFER_BIT);
 
     glUseProgram(shaderProgram);
-    glBindVertexArray(VAO);
+    square->Draw();
 
-    glDrawArrays(GL_TRIANGLES, 0, 3);
+   
+
 }

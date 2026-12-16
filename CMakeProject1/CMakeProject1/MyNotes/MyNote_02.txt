@@ -1,0 +1,18 @@
+Note_02: OpenGL concepts
+Concept_01: OpenGL shared mesh datas
+
+	@Problem: Some OpenGL objects, such as VAOs, VBOs and EBOs, represent GPU-side resources.
+	Therefore, our destructor must not only handle the lifetime of CPU-side resources but also
+	release the GPU resources owned by our object.
+
+	- Another problem is that multiple C++ objects could hold handles referring to the same 
+	OpenGL resources. If one object destroys those resources, the other objects would still
+	hold the old handles, even though the resources have been deleted.
+
+	@Solution: We forbid copying the Mesh object to prevent multiple objects from unintentionally
+	sharing ownership of the same OpenGL resources.
+
+	- However, we still need to support ownership transfer between objects. This is why we 
+	implement move semantics through the move constructor and move assignment operator.
+	These operations transfer the OpenGL handles to another object and invalidate the handles
+	in the original object.

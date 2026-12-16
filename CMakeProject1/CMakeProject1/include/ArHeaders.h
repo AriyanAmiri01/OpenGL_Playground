@@ -1,5 +1,10 @@
 #pragma once
 
+// Fuck Microsoft
+#define NOMINMAX
+#define WIN32_LEAN_AND_MEAN
+
+
 // External dependencies
 #include <SFML/Window.hpp>
 #include <glad/gl.h>
@@ -17,4 +22,6 @@ using namespace std;
 
 // My dependencies
 #include "MyExcept/Except_Free.h"
+#include "MyGraphics/Structs.h"
+
 // #include "MyGraphics/GrEngine.h"

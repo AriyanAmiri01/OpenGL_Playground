@@ -5,10 +5,12 @@ Stage_03: Reusable Mesh, Transform, and Shader architecture with multiple test o
 
 
 @Objectives: Mesh management
-	- [ ]: Install glm library for later mathematic operations
-	- [ ]: Implment a dynamic triangle generator function
-		- @param: It takes the mesh data in this stage {vertex, index}
-		- @Functionality: It uploads them to the GPU
+	- [X]: Configure vcpkg for glm installation
+	- [X]: Install glm library for later mathematic operations
+	- [X]: Implment a mesh class
+		- @param: It takes the mesh data
+		- @Functionality: It draws the mesh, handles GPU and CPU side handles' owner whip
+		and it destruct those handles
 
 
 

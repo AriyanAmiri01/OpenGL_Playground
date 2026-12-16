@@ -20,3 +20,7 @@ The mannequin will use a hierarchical skeleton and joint system so that differen
 	9 - [ ]: Multiple exercises and active-muscle highlighting
 	10 - [ ]:. Complete interactive anatomical mannequin simulator and final improvements
 
+@Dependencies:
+	- vcpkg
+	- CPP compiler 20
+	- CMake

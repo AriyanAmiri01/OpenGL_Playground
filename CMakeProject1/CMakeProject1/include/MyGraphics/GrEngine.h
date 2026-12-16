@@ -1,7 +1,7 @@
 #pragma once
 #include "ArHeaders.h"
 #include "MyGraphics/WindowManager.h"
-
+#include "Mesh.h"
 
 class grEngine {
 public:
@@ -14,15 +14,10 @@ public:
 private:
     WindowManager windowManager;
 
-    std::array<float, 9> vertices = {
-        -0.5f, -0.5f, 0.0f,
-         0.5f, -0.5f, 0.0f,
-         0.0f,  0.5f, 0.0f
-    };
 
-    GLuint VBO = 0;
-    GLuint VAO = 0;
     GLuint shaderProgram = 0;
+
+    std::unique_ptr<Mesh> square;
 
 };
 
