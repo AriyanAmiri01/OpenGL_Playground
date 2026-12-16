@@ -1,8 +1,8 @@
-#include "MyGraphics/windowManager.h"
+#include "MyGraphics/WindowManager.h"
 
 
 
-windowManager::windowManager()
+WindowManager::WindowManager()
 {
     // Request an OpenGL 4.1 Core context
     sf::ContextSettings settings;
@@ -20,10 +20,10 @@ windowManager::windowManager()
     );
 }
 
-const sf::Window& windowManager::GetWindow() const {
+const sf::Window& WindowManager::GetWindow() const {
     return *window;
 }
-sf::Window& windowManager::GetWindow()
+sf::Window& WindowManager::GetWindow()
 {
     return *window;
 }

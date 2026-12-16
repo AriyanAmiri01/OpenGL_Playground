@@ -3,6 +3,7 @@
 // External dependencies
 #include <SFML/Window.hpp>
 #include <glad/gl.h>
+#include <glm/glm.hpp>
 
 
 // Standard Library
@@ -16,4 +17,4 @@ using namespace std;
 
 // My dependencies
 #include "MyExcept/Except_Free.h"
-#include "MyGraphics/GrEngine.h"
+// #include "MyGraphics/GrEngine.h"

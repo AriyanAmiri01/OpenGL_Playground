@@ -1,0 +1,43 @@
+Note_02: CMake
+
+Concept_01: Presets
+	- @Requirement: 
+		- Cmake
+		- a build tool generator(like Ninja)
+		- CMake isntallation and binary directory
+	- @Problem: When we are trying to build something, we have to run long strings of commands that 
+	get hard to write, read and manage such as
+	cmake -S . -B out/build/x64-debug -G Ninja `-DCMAKE_BUILD_TYPE=Debug `-DCMAKE_C_COMPILER=cl.exe `-DCMAKE_CXX_COMPILER=cl.exe
+	and as the project grows, it also needs to be compiled for different system with different configuration different compilers ect. 
+	- @Mechanism: Instead of writing the long ugly command string for every system we define a .json file that can generate the appropriate 
+	command and make that easy to read and handle
+	- @Solution: We create Cmake presets that give us just simple names to build stuffs with all that configuration ready in a .json format
+	
+
+{
+	"version": 3,	// The verison of .json file that the CMake has to read since CMake can use different formats of CMakePresets.json
+	"configurePresets": // Says that we are defining an array of presets
+	[
+		{
+			"name": "name",				// Name of the preset
+			"hidden": bool,				// Tells if the preset is abstract and can not be ran manually and its intent is to be inherited by other presets		
+			"generator": "Ninja",		// Tells which build system generator CMake should use
+			"binaryDir": "directory",	// Tells where does CMake put the generated files
+			"installDir": "directory",	// Tells the default installation destination.
+			"cacheVariables": {			// Some variables that CMake and compilers and package manager could use later
+			  "Var1": "String",
+			  "Var2": "String"
+			},							// Conditions that make preset available
+			"condition": {
+			  "type": "equals",
+			  "lhs": "${hostSystemName}",
+			  "rhs": "Windows"
+			}
+		},
+		{
+			// Other presents
+		}
+	]
+}
+
+Concept_02

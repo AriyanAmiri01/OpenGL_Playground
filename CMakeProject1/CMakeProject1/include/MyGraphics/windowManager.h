@@ -2,9 +2,9 @@
 
 #include "ArHeaders.h"
 
-class windowManager {
+class WindowManager {
 public:
-    windowManager();
+    WindowManager();
     const sf::Window& GetWindow() const;
     sf::Window& GetWindow();
 private:

@@ -1,7 +1,6 @@
 #pragma once
 #include "ArHeaders.h"
-#include "windowManager.h"
-
+#include "MyGraphics/WindowManager.h"
 
 
 class grEngine {
@@ -12,9 +11,8 @@ public:
     void Run();
     void HandleEvents();
     void Render();
-public:
 private:
-    windowManager windowManager;
+    WindowManager windowManager;
 
     std::array<float, 9> vertices = {
         -0.5f, -0.5f, 0.0f,

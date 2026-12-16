@@ -17,7 +17,7 @@ add_executable(Main
     ${SOURCES}
     ${HEADERS}
     "${CMAKE_CURRENT_SOURCE_DIR}/Main.cpp"
-)
+ "include/MyGraphics/Mesh.h")
 
 # Require C++20
 target_compile_features(Main PRIVATE cxx_std_20)
@@ -28,6 +28,7 @@ target_link_libraries(Main
         SFML::Window
         SFML::System
         glad_gl_core_41
+        glm::glm
 )
 
 

@@ -11,6 +11,8 @@ endif()
 project(GrEngine LANGUAGES C CXX)
 
 # SFML configuration
+set (CMAKE_CXX_STANDARD 20) # C++ version
+set (CMAKE_CXX_STANDARD_REQUIRED ON) # Force CPP version even if compiler does not support it
 set(SFML_BUILD_GRAPHICS OFF CACHE BOOL "" FORCE)
 set(SFML_BUILD_AUDIO OFF CACHE BOOL "" FORCE)
 set(SFML_BUILD_NETWORK OFF CACHE BOOL "" FORCE)
@@ -19,34 +21,38 @@ set(SFML_BUILD_WINDOW ON CACHE BOOL "" FORCE)
 # Download and configure SFML
 include(FetchContent)
 
-# Download external dependencies
+
+
+# SFML
 FetchContent_Declare(
     SFML
     GIT_REPOSITORY https://github.com/SFML/SFML.git
     GIT_TAG 3.1.0
     GIT_SHALLOW ON
 )
-
 FetchContent_MakeAvailable(SFML)
 
-# Download and configure GLAD
+
+
+# Glad stuffs
 FetchContent_Declare(
     glad
     GIT_REPOSITORY https://github.com/Dav1dde/glad.git
     GIT_TAG v2.0.6
     GIT_SHALLOW TRUE
 )
-
 FetchContent_MakeAvailable(glad)
-
-# Load GLAD's CMake integration
 add_subdirectory("${glad_SOURCE_DIR}/cmake" glad_cmake)
 
-# Generate an OpenGL 4.1 Core loader
 glad_add_library(glad_gl_core_41
     REPRODUCIBLE
     API gl:core=4.1
 )
 
+
+# GLM Stuffs
+find_package(glm CONFIG REQUIRED)
+
 # Application
 add_subdirectory(CMakeProject1)
+

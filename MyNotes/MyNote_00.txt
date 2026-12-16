@@ -1,0 +1,5 @@
+Concept	Meaning
+Baseline	Snapshot of the package registry
+Package version	Version of an individual library
+Git commit	Identifies the exact registry snapshot
+Manifest	Defines your project's dependencies
