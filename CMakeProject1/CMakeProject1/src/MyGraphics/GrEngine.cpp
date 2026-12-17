@@ -120,30 +120,26 @@ grEngine::grEngine() {
 
     // Initial viewport
     glViewport(0, 0, 800, 600);
+    glEnable(GL_DEPTH_TEST);
 
 
-    MeshData squareData;
-
-    squareData.vertices =
+    MeshData meshData = GeoFactory::CreateCube(1.0f);
+    const glm::vec3 colors[] =
     {
-        {{-0.5f, -0.5f, 0.0f}},
-        {{ 0.5f, -0.5f, 0.0f}},
-        {{ 0.5f,  0.5f, 0.0f}},
-        {{-0.5f,  0.5f, 0.0f}}
+        {1.0f, 0.0f, 0.0f}, // Front: Red
+        {0.0f, 1.0f, 0.0f}, // Back: Green
+        {0.0f, 0.0f, 1.0f}, // Left: Blue
+        {1.0f, 1.0f, 0.0f}, // Right: Yellow
+        {1.0f, 0.0f, 1.0f}, // Top: Magenta
+        {0.0f, 1.0f, 1.0f}  // Bottom: Cyan
     };
-
-    // Test transformation
-    squareTransform.position = { -0.5f, 0.0f, 0.0f };
-    squareTransform.rotation = { 0.0f, 0.0f, 45.0f };
-    squareTransform.scale = { 0.5f, 0.5f, 1.0f };
-
-    squareData.indices =
+    for (size_t i = 0; i < meshData.vertices.size(); ++i)
     {
-        0, 1, 2,
-        2, 3, 0
-    };
+        meshData.vertices[i].color = colors[i / 4];
+    }
+    testMesh = std::make_unique<Mesh>(meshData);
 
-    square = std::make_unique<Mesh>(squareData);
+    transform1.rotation = { 0.0f, 45.0f, 45.0f };
 
     // Create shader program
     shaderProgram = createShaderProgram(
@@ -207,12 +203,12 @@ void grEngine::HandleEvents()
 void grEngine::Render()
 {
     glClearColor(0.1f, 0.1f, 0.15f, 1.0f);
-    glClear(GL_COLOR_BUFFER_BIT);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     glUseProgram(shaderProgram);
     
 
-    glm::mat4 model = squareTransform.GetModelMatrix();
+    glm::mat4 model = transform1.GetModelMatrix();
     glUniformMatrix4fv(
         modelLocation,
         1,
@@ -220,7 +216,7 @@ void grEngine::Render()
         glm::value_ptr(model)
     );
 
-    square->Draw();
+    testMesh->Draw();
    
 
 }

@@ -2,7 +2,7 @@
 #include "ArHeaders.h"
 #include "MyGraphics/WindowManager.h"
 #include "Mesh.h"
-
+#include "MyGeoFactory/GeoFactory.h"
 
 class grEngine {
 public:
@@ -21,8 +21,8 @@ private:
 
     GLuint shaderProgram = 0;
 
-    std::unique_ptr<Mesh> square;
-    Transform squareTransform;
+    std::unique_ptr<Mesh> testMesh;
+    Transform transform1;
     GLint modelLocation = -1;
 
 };

@@ -14,15 +14,6 @@ Stage_03: Reusable Mesh, Transform, and Shader architecture with multiple test o
 	- [X]: Mesh transform
 		- @brief: Translation, rotation and scaling
 	- [X]: Update vertex shader
-
-
-
-@Objectives: Geometry management	
-	- [ ]: Geometry factory
-Step	Component	Objective
-3.1	Transform	Position, rotation, scale
-3.2	Mesh	Vertex data and GPU buffers
-3.3	Shader	Reusable shader management
-3.4	GameObject	Combine components
-3.5	Renderer	Centralize rendering
-3.6	Integration	Render multiple test objects
+	- [X]: Add Z buffering and its correc clear comment
+	- [X]: Configure the SMFL setting for OpenGL that is requesting zbuffer
+	- [X]: Basic Geometry factory that generates a simple mesh

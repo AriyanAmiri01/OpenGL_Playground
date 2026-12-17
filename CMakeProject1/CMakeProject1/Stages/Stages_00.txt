@@ -11,8 +11,8 @@ The mannequin will use a hierarchical skeleton and joint system so that differen
 	0 - [X]: Basic CMake project creation
 	1 - [X]: SFML 3 window and application loop
 	2 - [X]: OpenGL 4.1 basic rendering pipeline, shaders, and first 3D object
-	3 - [ ]: Reusable Mesh, Transform, and Shader architecture with multiple test objects
-	4 - [ ]: Perspective/orbit camera and interactive user controls
+	3 - [X]: Reusable Mesh, Transform, and Shader architecture with multiple test objects, z buffer
+	4 - [ ]: Imgui installation, Perspective/orbit camera and interactive user controls
 	5 - [ ]: 3D model importing and first anatomical assets
 	6 - [ ]: Hierarchical skeleton and joint transformation system
 	7 - [ ]: Lighting, materials, and bone/muscle rendering

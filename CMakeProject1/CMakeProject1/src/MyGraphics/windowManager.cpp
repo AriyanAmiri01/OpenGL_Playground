@@ -6,6 +6,7 @@ WindowManager::WindowManager()
 {
     // Request an OpenGL 4.1 Core context
     sf::ContextSettings settings;
+    settings.depthBits = 24;
     settings.majorVersion = 4;
     settings.minorVersion = 1;
     settings.attributeFlags = sf::ContextSettings::Core;

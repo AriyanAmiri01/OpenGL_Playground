@@ -50,6 +50,16 @@ void Mesh::SetupMesh(const MeshData& data)
 
     glEnableVertexAttribArray(0);
 
+    glVertexAttribPointer(
+        1,
+        3,
+        GL_FLOAT,
+        GL_FALSE,
+        sizeof(Vertex),
+        reinterpret_cast<void*>(offsetof(Vertex, color))
+    );
+
+    glEnableVertexAttribArray(1);
     // Unbind VAO
     glBindVertexArray(0);
 }
