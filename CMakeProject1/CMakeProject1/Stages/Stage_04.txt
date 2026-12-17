@@ -1,0 +1,21 @@
+Stage_04:  Imgui installation, Perspective/orbit camera and interactive user controls
+
+
+
+
+
+
+
+
+@Objectives:
+	- [X]: Shader compilation and management clean up using shaderManger class
+
+Stage 4 roadmap
+Step	Task	Status
+4.1	Install and configure Dear ImGui	Current
+4.2	Initialize ImGui in the application	Pending
+4.3	Render ImGui alongside OpenGL	Pending
+4.4	Create a basic control panel	Pending
+4.5	Integrate GLM and perspective projection	Pending
+4.6	Implement an orbit camera	Pending
+4.7	Add interactive camera controls	Pending
