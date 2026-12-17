@@ -13,7 +13,7 @@ project(GrEngine LANGUAGES C CXX)
 # SFML configuration
 set (CMAKE_CXX_STANDARD 20) # C++ version
 set (CMAKE_CXX_STANDARD_REQUIRED ON) # Force CPP version even if compiler does not support it
-set(SFML_BUILD_GRAPHICS OFF CACHE BOOL "" FORCE)
+set(SFML_BUILD_GRAPHICS ON CACHE BOOL "" FORCE)
 set(SFML_BUILD_AUDIO OFF CACHE BOOL "" FORCE)
 set(SFML_BUILD_NETWORK OFF CACHE BOOL "" FORCE)
 set(SFML_BUILD_WINDOW ON CACHE BOOL "" FORCE)
@@ -31,6 +31,32 @@ FetchContent_Declare(
     GIT_SHALLOW ON
 )
 FetchContent_MakeAvailable(SFML)
+
+# Dear ImGui
+FetchContent_Declare(
+    imgui
+    GIT_REPOSITORY https://github.com/ocornut/imgui.git
+    GIT_TAG v1.91.9b
+    GIT_SHALLOW ON
+)
+FetchContent_GetProperties(imgui)
+if(NOT imgui_POPULATED)
+    FetchContent_Populate(imgui)
+endif()
+set(IMGUI_DIR "${imgui_SOURCE_DIR}")
+
+
+
+# ImGui-SFML
+FetchContent_Declare(
+    ImGui-SFML
+    GIT_REPOSITORY https://github.com/SFML/imgui-sfml.git
+    GIT_TAG master
+    GIT_SHALLOW ON
+)
+set(IMGUI_SFML_FIND_SFML OFF CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(ImGui-SFML)
+
 
 
 
