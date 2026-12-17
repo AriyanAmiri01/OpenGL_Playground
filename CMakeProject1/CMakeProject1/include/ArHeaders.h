@@ -12,6 +12,12 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+// Imgui
+#include <imgui.h>
+#include <imgui-SFML.h>
+#include <SFML/System/Clock.hpp>
+#include <SFML/Window/Mouse.hpp>
+
 // Standard Library
 #include <fstream>
 #include <sstream>

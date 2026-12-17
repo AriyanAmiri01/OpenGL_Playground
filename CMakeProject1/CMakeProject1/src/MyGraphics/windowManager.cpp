@@ -9,7 +9,7 @@ WindowManager::WindowManager()
     settings.depthBits = 24;
     settings.majorVersion = 4;
     settings.minorVersion = 1;
-    settings.attributeFlags = sf::ContextSettings::Core;
+    settings.attributeFlags = sf::ContextSettings::Default;
 
     // Create the window
     window = make_unique<sf::Window>(

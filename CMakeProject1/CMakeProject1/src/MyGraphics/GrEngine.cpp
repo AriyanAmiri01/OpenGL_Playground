@@ -9,6 +9,10 @@ grEngine::grEngine() {
     // Activate OpenGL context
     windowManager.GetWindow().setActive(true);
 
+
+
+
+
     // Initialize GLAD
     if (!gladLoadGL(reinterpret_cast<GLADloadfunc>(sf::Context::getFunction)))
     {
@@ -47,28 +51,90 @@ grEngine::grEngine() {
 
 
     modelLocation = glGetUniformLocation(shaderProgram, "model");
+
+
+    // Imgui initialization
+    if (!ImGui::SFML::Init(windowManager.GetWindow(),sf::Vector2f(800.0f, 600.0f)))
+    {
+        ImGui::SFML::Shutdown(windowManager.GetWindow());
+        EXCEPT_FREE("Failed to initialize ImGui-SFML");
+    }
+
 }
 
 grEngine::~grEngine()
 {
     windowManager.GetWindow().setActive(true);
-
+    ImGui::SFML::Shutdown(windowManager.GetWindow());
     glDeleteProgram(shaderProgram);
 }
 
 void grEngine::Run()
 {
     sf::Window& window = windowManager.GetWindow();
+    sf::Clock deltaClock;
 
     while (window.isOpen())
     {
         HandleEvents();
+
+        const sf::Vector2u windowSize = window.getSize();
+
+        // Start a new ImGui frame
+        ImGui::SFML::Update(
+            sf::Mouse::getPosition(window),
+            sf::Vector2f(
+                static_cast<float>(windowSize.x),
+                static_cast<float>(windowSize.y)
+            ),
+            deltaClock.restart()
+        );
+
+        // Build ImGui interface
+        ImGui::ShowDemoWindow();
+
+        // Render your existing OpenGL scene
         Render();
+
+        // Prepare the legacy OpenGL state required by ImGui-SFML.
+        GLint previousProgram = 0;
+        GLint previousVAO = 0;
+        GLint previousArrayBuffer = 0;
+        GLint previousDefaultEBO = 0;
+
+        glGetIntegerv(GL_CURRENT_PROGRAM, &previousProgram);
+        glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &previousVAO);
+        glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &previousArrayBuffer);
+
+        // Use the default VAO for ImGui's client-side vertex arrays.
+        glBindVertexArray(0);
+
+        glGetIntegerv(
+            GL_ELEMENT_ARRAY_BUFFER_BINDING,
+            &previousDefaultEBO
+        );
+
+        glBindBuffer(GL_ARRAY_BUFFER, 0);
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
+        glUseProgram(0);
+
+        // Render ImGui over the OpenGL scene
+        ImGui::SFML::Render();
+
+        // Restore the engine's OpenGL state
+        glBindBuffer(
+            GL_ELEMENT_ARRAY_BUFFER,
+            previousDefaultEBO
+        );
+
+        glBindVertexArray(previousVAO);
+        glBindBuffer(GL_ARRAY_BUFFER, previousArrayBuffer);
+        glUseProgram(previousProgram);
 
         window.display();
     }
-
 }
+
 
 void grEngine::HandleEvents()
 {
@@ -76,6 +142,9 @@ void grEngine::HandleEvents()
 
     while (const std::optional event = window.pollEvent())
     {
+        // Forwarding events to InGui
+        ImGui::SFML::ProcessEvent(window, *event);
+
         if (event->is<sf::Event::Closed>())
         {
             window.close();
