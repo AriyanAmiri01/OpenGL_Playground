@@ -11,7 +11,9 @@ Stage_03: Reusable Mesh, Transform, and Shader architecture with multiple test o
 		- @param: It takes the mesh data
 		- @Functionality: It draws the mesh, handles GPU and CPU side handles' owner whip
 		and it destruct those handles
-
+	- [X]: Mesh transform
+		- @brief: Translation, rotation and scaling
+	- [X]: Update vertex shader
 
 
 

@@ -3,6 +3,7 @@
 #include "MyGraphics/WindowManager.h"
 #include "Mesh.h"
 
+
 class grEngine {
 public:
     grEngine();
@@ -15,9 +16,14 @@ private:
     WindowManager windowManager;
 
 
+
+
+
     GLuint shaderProgram = 0;
 
     std::unique_ptr<Mesh> square;
+    Transform squareTransform;
+    GLint modelLocation = -1;
 
 };
 

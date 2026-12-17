@@ -49,9 +49,7 @@ GLuint compileShader(GLenum type, const std::string& source)
 
     return shader;
 }
-GLuint createShaderProgram(
-    const std::string& vertexPath,
-    const std::string& fragmentPath)
+GLuint createShaderProgram(const std::string& vertexPath,const std::string& fragmentPath)
 {
     // Load shader source code
     std::string vertexSource = loadShaderSource(vertexPath);
@@ -134,6 +132,11 @@ grEngine::grEngine() {
         {{-0.5f,  0.5f, 0.0f}}
     };
 
+    // Test transformation
+    squareTransform.position = { -0.5f, 0.0f, 0.0f };
+    squareTransform.rotation = { 0.0f, 0.0f, 45.0f };
+    squareTransform.scale = { 0.5f, 0.5f, 1.0f };
+
     squareData.indices =
     {
         0, 1, 2,
@@ -152,6 +155,9 @@ grEngine::grEngine() {
     {
         EXCEPT_FREE("Failed to make shader program");
     }
+
+
+    modelLocation = glGetUniformLocation(shaderProgram, "model");
 }
 
 grEngine::~grEngine()
@@ -204,8 +210,17 @@ void grEngine::Render()
     glClear(GL_COLOR_BUFFER_BIT);
 
     glUseProgram(shaderProgram);
-    square->Draw();
+    
 
+    glm::mat4 model = squareTransform.GetModelMatrix();
+    glUniformMatrix4fv(
+        modelLocation,
+        1,
+        GL_FALSE,
+        glm::value_ptr(model)
+    );
+
+    square->Draw();
    
 
 }
