@@ -3,7 +3,30 @@
 
 
 
+void DrawTransformInspector(Transform& transform)
+{
+    ImGui::Begin("Transform");
 
+    ImGui::DragFloat3(
+        "Position",
+        &transform.position.x,
+        0.1f
+    );
+
+    ImGui::DragFloat3(
+        "Rotation",
+        &transform.rotation.x,
+        0.1f
+    );
+
+    ImGui::DragFloat3(
+        "Scale",
+        &transform.scale.x,
+        0.01f
+    );
+
+    ImGui::End();
+}
 
 grEngine::grEngine() {
     // Activate OpenGL context
@@ -118,7 +141,15 @@ void grEngine::Run()
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
         glUseProgram(0);
 
+
+
+        // Imgui Stuffs
+        DrawTransformInspector(transform1);
+
+
+
         // Render ImGui over the OpenGL scene
+
         ImGui::SFML::Render();
 
         // Restore the engine's OpenGL state
@@ -130,6 +161,9 @@ void grEngine::Run()
         glBindVertexArray(previousVAO);
         glBindBuffer(GL_ARRAY_BUFFER, previousArrayBuffer);
         glUseProgram(previousProgram);
+
+
+
 
         window.display();
     }
