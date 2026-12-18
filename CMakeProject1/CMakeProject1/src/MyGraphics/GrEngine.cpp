@@ -45,7 +45,8 @@ grEngine::grEngine() {
     // Initial viewport
     glViewport(0, 0, 800, 600);
     glEnable(GL_DEPTH_TEST);
-
+    projectionMatrix.aspectRatio = 800.0f / 600.0f;
+    projectionMatrix.Update();
 
     MeshData meshData = GeoFactory::CreateCube(1.0f);
     const glm::vec3 colors[] =
@@ -66,14 +67,9 @@ grEngine::grEngine() {
     transform1.rotation = { 0.0f, 45.0f, 45.0f };
 
 
-    shaderProgram = shaderManager.createShaderProgram("vertex_shader.glsl", "fragment_shader.glsl");
-    if (shaderProgram == 0)
-    {
-        EXCEPT_FREE("Failed to make shader program");
-    }
+    shaderManager.createShaderProgram("vertex_shader.glsl", "fragment_shader.glsl");
 
 
-    modelLocation = glGetUniformLocation(shaderProgram, "model");
 
 
     // Imgui initialization
@@ -89,7 +85,6 @@ grEngine::~grEngine()
 {
     windowManager.GetWindow().setActive(true);
     ImGui::SFML::Shutdown(windowManager.GetWindow());
-    glDeleteProgram(shaderProgram);
 }
 
 void grEngine::Run()
@@ -125,6 +120,7 @@ void grEngine::Run()
         GLint previousArrayBuffer = 0;
         GLint previousDefaultEBO = 0;
 
+
         glGetIntegerv(GL_CURRENT_PROGRAM, &previousProgram);
         glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &previousVAO);
         glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &previousArrayBuffer);
@@ -145,7 +141,7 @@ void grEngine::Run()
 
         // Imgui Stuffs
         DrawTransformInspector(transform1);
-
+        camera.CameraInspector();
 
 
         // Render ImGui over the OpenGL scene
@@ -201,16 +197,13 @@ void grEngine::Render()
     glClearColor(0.1f, 0.1f, 0.15f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-    glUseProgram(shaderProgram);
-    
+    shaderManager.UseShader();
 
     glm::mat4 model = transform1.GetModelMatrix();
-    glUniformMatrix4fv(
-        modelLocation,
-        1,
-        GL_FALSE,
-        glm::value_ptr(model)
-    );
+
+    shaderManager.SetMat4("model", model);
+    shaderManager.SetMat4("view", camera.GetViewMatrix());
+    shaderManager.SetMat4("projection", camera.GetProjectionMatrix());
 
     testMesh->Draw();
    

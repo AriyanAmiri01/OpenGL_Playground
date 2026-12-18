@@ -4,9 +4,6 @@ Stage_04:  Imgui installation, Perspective/orbit camera and interactive user con
 
 
 
-
-
-
 @Objectives:
 	- [X]: Shader compilation and management clean up using shaderManger class
 	- [X]: ImGui Cmake configuration
@@ -15,12 +12,11 @@ Stage_04:  Imgui installation, Perspective/orbit camera and interactive user con
 	- [X]: ImGui render handling
 	- [X]: ImGui resource free up
 	- [X]: Imgui Test
-
-
-
-
-
-4.4	Create a basic control panel	Pending
-4.5	Integrate GLM and perspective projection	Pending
-4.6	Implement an orbit camera	Pending
-4.7	Add interactive camera controls	Pending
+	- [X]: Add projection matrix struct
+	- [X]: Integrate it into the graphic pipeline and shader
+	- [X]: Add view and integrate it with shader and pipeline
+	- [X]: Projection
+	- [X]: View 
+	- [X]: Orbital camere
+	- [X]: Custom camera class for them
+	- [X]: Custom structs for managing orbital camera

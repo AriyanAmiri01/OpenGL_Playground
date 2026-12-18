@@ -1,5 +1,40 @@
 #include "MyGraphics/ShaderManager.h"
 
+
+
+
+void ShaderManager::UseShader()
+{
+    glUseProgram(shaderProgram);
+}
+
+ShaderManager::~ShaderManager()
+{
+    if (shaderProgram != 0)
+        glDeleteProgram(shaderProgram);
+}
+
+void ShaderManager::SetMat4(const std::string& xName, const glm::mat4& xMatrix)
+{
+    GLint location = glGetUniformLocation(
+        shaderProgram,
+        xName.c_str()
+    );
+
+    if (location == -1)
+    {
+        std::cerr << "Uniform not found: " << xName << '\n';
+        return;
+    }
+
+    glUniformMatrix4fv(
+        glGetUniformLocation(shaderProgram, xName.c_str()),
+        1,
+        GL_FALSE,
+        glm::value_ptr(xMatrix)
+    );
+}
+
 std::string ShaderManager::loadShaderSource(const std::string& filePath)
 {
     std::ifstream file(filePath);
@@ -103,5 +138,10 @@ GLuint ShaderManager::createShaderProgram(const std::string& vertexPath, const s
     glDeleteShader(vertexShader);
     glDeleteShader(fragmentShader);
 
+    if (program == 0)
+    {
+        EXCEPT_FREE("Failed to create shader program");
+    }
+    shaderProgram = program;
     return program;
 }

@@ -4,6 +4,9 @@
 #include "Mesh.h"
 #include "MyGeoFactory/GeoFactory.h"
 #include "ShaderManager.h"
+#include "Camera.h"
+
+
 
 class grEngine {
 public:
@@ -16,9 +19,10 @@ public:
 private:
     WindowManager windowManager;
     ShaderManager shaderManager;
-    GLuint shaderProgram = 0;
+    Camera camera;
 private:
     std::unique_ptr<Mesh> testMesh;
     Transform transform1;
-    GLint modelLocation = -1;   // [TODO] : We probably don't need it
+    GLint modelLocation = -1;
+    ProjectionMatrix projectionMatrix;
 };
