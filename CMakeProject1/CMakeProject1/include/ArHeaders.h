@@ -27,6 +27,11 @@
 #include <array>
 using namespace std;
 
+// Assimp library.
+#include <assimp/Importer.hpp>
+#include <assimp/scene.h>
+#include <assimp/postprocess.h>
+
 // My dependencies
 #include "MyExcept/Except_Free.h"
 #include "MyGraphics/Structs.h"

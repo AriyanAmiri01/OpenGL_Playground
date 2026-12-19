@@ -16,3 +16,40 @@ Concept_01: OpenGL shared mesh datas
 	implement move semantics through the move constructor and move assignment operator.
 	These operations transfer the OpenGL handles to another object and invalidate the handles
 	in the original object.
+
+
+
+Concept_02: OpenGL Pipeline:
+	@problem: we want to take some 3D data about vertices and their indices and transform them
+	into a 2D displayed image.We can't do it in one function or in one execution so we divide 
+	different operation and we execute them one by one until rendering happens, and that is called
+	pipeline.
+	@mechanism: Here are stages of a pipeline.
+	- Application execution -> Input Assembly -> Vertex shader -> Primitive assembly -> Rasterization -> fragment shader -> per sample operation -> fragment buffer.
+	
+		_1: Application execution: 
+			Is responsible for preparing the scene, manageing the resources
+			and taking care of pipeline
+		_2: InputAssembly: 
+			- First it tells the pipeline what vertices are like, Second it passes vertices to the pipeline
+			- It receives vertex data, from whatever struct vertex you feed it 
+			- It configures VAO, VBO, EBO that help pipeline convert vertex data into primitives
+		_3: Vertex Shader:
+			- It gets vertices one by one, and if they have to move around change some of the their
+	
+
+Concept_03: Vertex array object VAO:
+	@description: 
+		- Is an OpenGL object htat stores the configuration of vertex attributes
+		- There is normally one vao per each mesh since different meshes could use different type of vertex
+		- It is like input assembly description in directX
+
+Concept_04: Vertex  buffer object:
+	@description:
+		-It stores vertices of the mesh
+		- Its equivalent term in DirectX and vulkans is vertex buffer
+
+Concept_05: element buffer object EBO
+	@description:
+		-It stores indices of the vertecies
+		- Its equivalent term in DirectX and vulkans is index buffer

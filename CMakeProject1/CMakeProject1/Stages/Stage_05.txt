@@ -2,12 +2,12 @@ Stage_05: 3D model importing and first assets
 
 
 @Objectives
-	- [ ]: Fetch Assimp to cmake
-	- [ ]:
-	- [ ]:
-	- [ ]:
-	- [ ]:
-	- [ ]:
-	- [ ]:
-	- [ ]:
-	- [ ]:
+	- [X]: Fetch Assimp to cmake
+	- [X]: Update a more complete vertex structure
+	- [X]: Update mesh setup to handle texture and normals
+	- [X]: Make the Model class
+	- [X]: model class - Implement file reader for
+	- [X]: model class - parse mesh tree
+	- [X]: model class - convert assimp mesh tree to normal vertices format
+	- [X]: implement draw function
+	- [ ]: Make asset folder and import an asset

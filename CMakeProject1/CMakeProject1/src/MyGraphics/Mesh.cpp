@@ -8,59 +8,40 @@ Mesh::Mesh(const MeshData& data)
 
 void Mesh::SetupMesh(const MeshData& data)
 {
-    indexCount = static_cast<GLsizei>(data.indices.size());
-
-    // Generate GPU objects
+    // VAO configuration
     glGenVertexArrays(1, &VAO);
-    glGenBuffers(1, &VBO);
-    glGenBuffers(1, &EBO);
-
-    // Bind VAO
     glBindVertexArray(VAO);
 
-    // Upload vertices
+
+    // VBO configuration
+    glGenBuffers(1, &VBO);
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
+    glBufferData(GL_ARRAY_BUFFER,data.vertices.size() * sizeof(Vertex),data.vertices.data(),GL_STATIC_DRAW);
 
-    glBufferData(
-        GL_ARRAY_BUFFER,
-        data.vertices.size() * sizeof(Vertex),
-        data.vertices.data(),
-        GL_STATIC_DRAW
-    );
 
-    // Upload indices
+    // EBO configuration
+    indexCount = static_cast<GLsizei>(data.indices.size());
+    glGenBuffers(1, &EBO);
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, data.indices.size() * sizeof(unsigned int), data.indices.data(), GL_STATIC_DRAW);
 
-    glBufferData(
-        GL_ELEMENT_ARRAY_BUFFER,
-        data.indices.size() * sizeof(unsigned int),
-        data.indices.data(),
-        GL_STATIC_DRAW
-    );
-
-    // Configure vertex attributes
-    glVertexAttribPointer(
-        0,
-        3,
-        GL_FLOAT,
-        GL_FALSE,
-        sizeof(Vertex),
-        reinterpret_cast<void*>(offsetof(Vertex, position))
-    );
-
+    // Location0_Pos
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void*>(offsetof(Vertex, position)));
     glEnableVertexAttribArray(0);
 
-    glVertexAttribPointer(
-        1,
-        3,
-        GL_FLOAT,
-        GL_FALSE,
-        sizeof(Vertex),
-        reinterpret_cast<void*>(offsetof(Vertex, color))
-    );
-
+    // Location1_Color
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void*>(offsetof(Vertex, color)));
     glEnableVertexAttribArray(1);
-    // Unbind VAO
+
+    // Location2_Normal
+    glVertexAttribPointer(2,3,GL_FLOAT,GL_FALSE,sizeof(Vertex),reinterpret_cast<void*>(offsetof(Vertex, normal)));
+    glEnableVertexAttribArray(2);
+
+    // Location3_TextureCoordinates
+    glVertexAttribPointer( 3, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void*>(offsetof(Vertex, texCoords)));
+    glEnableVertexAttribArray(3);
+
+    // Unbide VAO
     glBindVertexArray(0);
 }
 
