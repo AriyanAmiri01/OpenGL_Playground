@@ -1,0 +1,13 @@
+Stage_05: 3D model importing and first assets
+
+
+@Objectives
+	- [ ]: Fetch Assimp to cmake
+	- [ ]:
+	- [ ]:
+	- [ ]:
+	- [ ]:
+	- [ ]:
+	- [ ]:
+	- [ ]:
+	- [ ]:

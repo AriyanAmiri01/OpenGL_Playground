@@ -74,10 +74,22 @@ glad_add_library(glad_gl_core_41
     REPRODUCIBLE
     API gl:core=4.1
 )
-
-
-# GLM Stuffs
 find_package(glm CONFIG REQUIRED)
+
+
+
+# =========================
+# Assimp
+# =========================
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+set(ASSIMP_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(ASSIMP_BUILD_ASSIMP_TOOLS OFF CACHE BOOL "" FORCE)
+set(ASSIMP_BUILD_SAMPLES OFF CACHE BOOL "" FORCE)
+set(ASSIMP_INSTALL OFF CACHE BOOL "" FORCE)
+set(ASSIMP_WARNINGS_AS_ERRORS OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(assimp GIT_REPOSITORY https://github.com/assimp/assimp.git GIT_TAG v6.0.6 GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(assimp)
+
 
 # Application
 add_subdirectory(CMakeProject1)

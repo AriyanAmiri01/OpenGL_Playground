@@ -30,6 +30,7 @@ target_link_libraries(Main
         glad_gl_core_41
         glm::glm
         ImGui-SFML::ImGui-SFML
+        assimp
 )
 
 

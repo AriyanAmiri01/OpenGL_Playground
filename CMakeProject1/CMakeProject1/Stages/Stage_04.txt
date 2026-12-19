@@ -1,4 +1,4 @@
-Stage_04:  Imgui installation, Perspective/orbit camera and interactive user controls
+Stage_04:  Imgui installation, Perspective/orbit camera and interactive user controls with test subjects
 
 
 

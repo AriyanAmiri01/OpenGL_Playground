@@ -12,8 +12,8 @@ The mannequin will use a hierarchical skeleton and joint system so that differen
 	1 - [X]: SFML 3 window and application loop
 	2 - [X]: OpenGL 4.1 basic rendering pipeline, shaders, and first 3D object
 	3 - [X]: Reusable Mesh, Transform, and Shader architecture with multiple test objects, z buffer
-	4 - [ ]: Imgui installation, Perspective/orbit camera and interactive user controls
-	5 - [ ]: 3D model importing and first anatomical assets
+	4 - [X]: Imgui installation, Perspective/orbit camera and interactive user controls
+	5 - [ ]: 3D model importing and first assets
 	6 - [ ]: Hierarchical skeleton and joint transformation system
 	7 - [ ]: Lighting, materials, and bone/muscle rendering
 	8 - [ ]: Keyframe animation system and first exercise
